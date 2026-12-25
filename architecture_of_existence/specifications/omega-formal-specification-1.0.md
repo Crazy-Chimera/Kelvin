@@ -34,7 +34,7 @@ This logarithmic form is an identity on the positive domain, not an extension to
 
 Φ is supplied by the Φ layer. It may be a volume density, normalized local field, or graph-derived measure. The Ω input contract requires a positive value, declared representation and unit, time derivative, spatial/node identity, and timestamp.
 
-If Φ is dimensional, ẊΦ/Φ still has units T⁻¹, provided numerator and denominator refer to the same quantity and unit.
+If Φ is dimensional, \\dot{\\Phi}/Φ still has units T⁻¹, provided numerator and denominator refer to the same quantity and unit.
 
 ### 3.2 Recursive depth R
 
@@ -130,18 +130,18 @@ Omega_E:=-rac{dot E}{E},qquad[Omega_E]=T^{-1}.
 
 ΩE is not identical to canonical Ω (T⁻² under the stated assumptions). A proposed coupling such as ΩE=τcΩ requires a separately justified characteristic time and derivation.
 
-The source relation ẊE=−ΩE is dimensionally inconsistent if E is dimensionless and Ω retains units T⁻². It remains recorded as a source statement, not accepted as a consequence of this specification.
+The source relation \\dot{E}=−ΩE is dimensionally inconsistent if E is dimensionless and Ω retains units T⁻². It remains recorded as a source statement, not accepted as a consequence of this specification.
 
 ## 10. Boundary and limit analysis
 
 For trajectories approaching Φ→0, R→0, Φ→∞ or R→∞, Ω depends on relative derivatives, not values alone.
 
 Examples:
-- Φ(t)=e^(−at), a>0, tends to zero while ẊΦ/Φ=−a remains finite.
-- R(t)=e^(bt), b>0, grows without bound while ẊR/R=b remains finite.
+- Φ(t)=e^(−at), a>0, tends to zero while \\dot{\\Phi}/Φ=−a remains finite.
+- R(t)=e^(bt), b>0, grows without bound while \\dot{R}/R=b remains finite.
 - Constant Φ or constant R makes Ω zero even if the other variable changes.
 
-The proposed Ωeff=ΩΦR, where defined, equals ẊΦ·ẊR. It is a different quantity, not a canonical regularization.
+The proposed Ωeff=ΩΦR, where defined, equals \\dot{\\Phi}·\\dot{R}. It is a different quantity, not a canonical regularization.
 
 ## 11. Interface contract
 
