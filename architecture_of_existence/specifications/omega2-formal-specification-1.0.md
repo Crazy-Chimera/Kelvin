@@ -23,7 +23,7 @@ The layer consumes canonical signed Ω, Φ when a Φ-weighted profile is selecte
 Under canonical Ω, [Ω]=T⁻². For dimensionless Φ:
 - ∫Ωdt has units T⁻¹;
 - ∫ΦΩdt has units T⁻¹;
-- in ẊM=ΦΩ−λM, [λ]=T⁻¹.
+- in \\dot{M}=ΦΩ−λM, [λ]=T⁻¹.
 
 If Φ has units, the weighted memory has units [Φ]T⁻¹. Units must be computed and recorded, not silently assumed.
 
@@ -63,10 +63,10 @@ Every result MUST identify its profile:
 
 | Profile ID | Definition | Status |
 |---|---|---|
-| canonical_cumulative | ẊMA=Ω | author-selected canonical |
-| source_weighted_cumulative | ẊMB=ΦΩ | original source profile |
-| source_weighted_leaky | ẊM=ΦΩ−λM | original source ODE |
-| omega_driven_leaky | ẊM=Ω−λM | new optional model; requires separate approval |
+| canonical_cumulative | \\dot{M}A=Ω | author-selected canonical |
+| source_weighted_cumulative | \\dot{M}B=ΦΩ | original source profile |
+| source_weighted_leaky | \\dot{M}=ΦΩ−λM | original source ODE |
+| omega_driven_leaky | \\dot{M}=Ω−λM | new optional model; requires separate approval |
 
 A generic omega2() function without explicit profile selection is non-conforming.
 
