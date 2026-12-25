@@ -182,7 +182,7 @@ Each requires dimensional analysis and operational definitions. For example, if 
 - normalization metadata;
 - validity and uncertainty status.
 
-Ω must not assume every Φ representation is dimensionless. Provided Φ is nonzero, the ratio ẊΦ/Φ has units T⁻¹ even when Φ is dimensional.
+Ω must not assume every Φ representation is dimensionless. Provided Φ is nonzero, the ratio \\dot{\\Phi}/Φ has units T⁻¹ even when Φ is dimensional.
 
 ## 12. Acceptance tests
 
