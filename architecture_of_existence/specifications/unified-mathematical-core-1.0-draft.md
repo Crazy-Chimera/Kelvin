@@ -48,7 +48,7 @@ These are default formalization choices, not a claim that every source document 
 
     Φ_V(t) = (1/V) · Σ_(A,B) I(A:B;t)
 
-where V is a declared physical volume and the sum is over a declared set of pairs. The source also introduces E=C/K and the ideal reference condition K=1, C=0.
+where V (written V_P in the Ω source) is a declared physical volume and the sum is over a declared set of pairs. The Ω source additionally describes Φ as a local real scalar field with Φ∈[0,1]. These source formulations do not by themselves establish that the volume-normalized information density is already dimensionless or bounded by 1; that requires a specified information measure, pair-counting convention, and normalization. The computational contract must therefore record whether Φ is the raw density or a normalized local structure field. The source also introduces E=C/K and the ideal reference condition K=1, C=0.
 
 The source does not fully settle whether I(A:B) is Shannon mutual information, quantum mutual information, an entanglement measure, or a separately defined “informion”. These are not interchangeable.
 
