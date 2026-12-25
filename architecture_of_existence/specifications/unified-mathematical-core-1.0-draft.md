@@ -46,11 +46,9 @@ These are default formalization choices, not a claim that every source document 
 
 **SOURCE:** the Φ document introduces an entanglement/information density:
 
-[
-Phi_V(t)=rac{1}{V}sum_{(A,B)inmathcal P} I(A:B;t),
-]
+    Φ_V(t) = (1/V) · Σ_(A,B) I(A:B;t)
 
-where V is a declared physical volume and 𝒫 is the selected set of pairs. The source also introduces E=C/K and the ideal reference condition K=1, C=0.
+where V is a declared physical volume and the sum is over a declared set of pairs. The source also introduces E=C/K and the ideal reference condition K=1, C=0.
 
 The source does not fully settle whether I(A:B) is Shannon mutual information, quantum mutual information, an entanglement measure, or a separately defined “informion”. These are not interchangeable.
 
@@ -58,9 +56,9 @@ The source does not fully settle whether I(A:B) is Shannon mutual information, q
 
 Implementations MUST distinguish:
 
-- ΦV: volume-normalized information/structure density;
+- Φ_V: volume-normalized information/structure density;
 - φ(x,t): local scalar structure field, if a local field model is selected;
-- ΦG: graph-based operational statistic, if a finite graph implementation is selected.
+- Φ_G: graph-based operational statistic, if a finite graph implementation is selected.
 
 A graph statistic divided by node count is not automatically the same quantity as a physical density divided by volume. The selected interpretation and unit must be stored in metadata.
 
@@ -72,21 +70,18 @@ Where Ω is evaluated, the selected structure variable must be positive and diff
 
 **FORMALIZATION:**
 
-[
-K:mathcal Sightarrow[0,1],quad C:mathcal Sightarrow[0,infty),
-qquad E_{m raw}(s)=rac{C(s)}{K(s)}quad(K(s)>0).
-]
+    K: S → [0,1]
+    C: S → [0,∞)
+    E_raw(s) = C(s)/K(s), only when K(s)>0
 
 The source's discussion treats this ratio as a quantity to minimize (raw inelegance / cost ratio), not as a maximized aesthetic score.
 
 For K>0:
 
-[
-rac{partial E}{partial C}=rac1K,qquad
-rac{partial E}{partial K}=-rac{C}{K^2}.
-]
+    ∂E/∂C = 1/K
+    ∂E/∂K = -C/K²
 
-At K=0, Eraw is undefined. The implementation must return an explicit undefined/error state, not silently clamp K or divide by an epsilon.
+At K=0, E_raw is undefined. The implementation must return an explicit undefined/error state, not silently clamp K or divide by an epsilon.
 
 **AUTHOR DECISION / OPEN:** C and K are state functionals whose operational definitions are domain-specific. Their claimed equivalence to the Φ master equation is not established by this core.
 
@@ -100,18 +95,11 @@ The source's ideal reference condition is K=1, C=0. This is a formal target poin
 
 **SOURCE and AUTHOR DECISION O-01:** preserve the source equation as canonical:
 
-[
-oxed{Omega(x,t)=
-left(rac{partial_tPhi(x,t)}{Phi(x,t)}ight)
-left(rac{partial_tR(x,t)}{R(x,t)}ight)}
-]
+    Ω(x,t) = (∂ₜΦ(x,t)/Φ(x,t)) · (∂ₜR(x,t)/R(x,t))
 
 For a trajectory x(t), use the material derivative where appropriate:
 
-[
-rac{Dq}{Dt}=partial_tq+mathbf vcdot
-abla q.
-]
+    Dq/Dt = ∂ₜq + v·∇q
 
 The specification must declare whether Ω is evaluated at a fixed spatial point (partial derivative) or along a moving trajectory (material derivative). Default: fixed x.
 
@@ -139,21 +127,15 @@ Therefore Ω's sign alone does not mean progress, regression, improvement, or de
 
 Choose and declare a positive reference timescale τ₀ appropriate to the modeled domain:
 
-[
-Omega_{	au_0}=	au_0^2Omega.
-]
+    Ω_τ₀ = τ₀² · Ω
 
 This is dimensionless. The reference timescale is metadata and must be recorded with rationale and units.
 
 A bounded comparison transform may be defined for nonnegative Ω:
 
-[
-widehatOmega=
-rac{Omega/Omega_s}{1+Omega/Omega_s},
-qquad Omega_s>0,quad Omegage0.
-]
+    Ω_hat = (Ω/Ω_s) / (1 + Ω/Ω_s), with Ω_s>0 and Ω≥0
 
-It maps [0,∞) to [0,1). It is not defined at Ω=−Ωs, and signed-domain behavior must be handled explicitly. It is not the canonical Ω and MUST NOT be substituted into dynamical equations unless a separate model version says so.
+It maps [0,∞) to [0,1). It is not defined at Ω=−Ω_s, and signed-domain behavior must be handled explicitly. It is not the canonical Ω and MUST NOT be substituted into dynamical equations unless a separate model version says so.
 
 The uncorrected expression Ω/(1+Ω) is invalid when Ω is dimensional and is not accepted as a general signed transform.
 
@@ -161,22 +143,17 @@ The uncorrected expression Ω/(1+Ω) is invalid when Ω is dimensional and is no
 
 The source Ω is not generally equal to the relative rate of change of E. Given E=C/K, C>0, K>0:
 
-[
--rac{dot E}{E}
-=rac{dot K}{K}-rac{dot C}{C}.
-]
+    -(dE/dt)/E = (dK/dt)/K - (dC/dt)/C
 
 Define, if needed, a separate quantity:
 
-[
-Omega_E:=-rac{dot E}{E},qquad [Omega_E]=T^{-1}.
-]
+    Ω_E := -(dE/dt)/E, with [Ω_E]=T⁻¹
 
-ΩE is not a synonym for canonical Ω. Any proposed coupling such as ΩE=τcΩ is a separate hypothesis requiring derivation and validation.
+Ω_E is not a synonym for canonical Ω. Any proposed coupling such as Ω_E=τ_c·Ω is a separate hypothesis requiring derivation and validation.
 
 ### 3.6 Source equation for E dynamics
 
-The source also gives a relation of the form ẊE=−ΩE. With dimensionless E and canonical [Ω]=T⁻², this is dimensionally inconsistent. It is retained as a source statement but is not accepted as a valid consequence of the canonical Ω definition. A correction requires an additional coefficient with units of time or a different Ω-like variable; no correction is silently selected here.
+The source also gives a relation of the form dE/dt=−Ω·E. With dimensionless E and canonical [Ω]=T⁻², this is dimensionally inconsistent. It is retained as a source statement but is not accepted as a valid consequence of the canonical Ω definition. A correction requires an additional coefficient with units of time or a different Ω-like variable; no correction is silently selected here.
 
 ## 4. Layer Ω² — memory
 
@@ -184,9 +161,7 @@ The source also gives a relation of the form ẊE=−ΩE. With dimensionless E a
 
 The source calls the memory field Ω². Internally this specification uses M to avoid confusing it with the algebraic square Ω·Ω:
 
-[
-Mequiv	ext{memory field (source symbol Ω²)}.
-]
+    M := memory field (source symbol Ω²)
 
 No identity M=Ω·Ω is assumed.
 
@@ -194,48 +169,36 @@ No identity M=Ω·Ω is assumed.
 
 **SOURCE, original Ω² document:**
 
-[
-M_B(x,t)=M_{B,0}(x)+
-int_{t_0}^{t}Phi(x,	au)Omega(x,	au),d	au.
-]
+    M_B(x,t) = M_B,0(x) + ∫[t₀,t] Φ(x,τ)·Ω(x,τ) dτ
 
 It also gives the leaky-memory equation:
 
-[
-dot M=PhiOmega-lambda M.
-]
+    dM/dt = Φ·Ω − λ·M
 
 **AUTHOR DECISION M-01 (later decision):** the canonical cumulative memory profile is instead:
 
-[
-oxed{M_A(x,t)=M_{A,0}(x)+
-int_{t_0}^{t}Omega(x,	au),d	au},
-qquad
-oxed{dot M_A=Omega}.
-]
+    M_A(x,t) = M_A,0(x) + ∫[t₀,t] Ω(x,τ) dτ
+    dM_A/dt = Ω
 
 This later author decision is adopted as the canonical profile for new implementations. The original Φ-weighted source profile is preserved as a separately named source profile. Neither is silently substituted for the other.
 
-For dimensionless Φ and canonical [Ω]=T⁻², both MA and MB have units T⁻¹, but they encode different inputs and interpretations.
+For dimensionless Φ and canonical [Ω]=T⁻², both M_A and M_B have units T⁻¹, but they encode different inputs and interpretations.
 
 ### 4.3 Memory profiles
 
 An implementation must identify the profile explicitly:
 
-- canonical_cumulative: ẊMA=Ω;
-- source_weighted_cumulative: ẊMB=ΦΩ;
-- source_weighted_leaky: ẊM=ΦΩ−λM;
+- canonical_cumulative: dM_A/dt=Ω;
+- source_weighted_cumulative: dM_B/dt=Φ·Ω;
+- source_weighted_leaky: dM/dt=Φ·Ω−λ·M;
 - any leaky model driven directly by Ω is a new profile and must receive a distinct identifier and specification.
 
 For the source leaky profile, λ≥0, [λ]=T⁻¹, and:
 
-[
-M(t)=M_0e^{-lambda(t-t_0)}
-+int_{t_0}^{t}e^{-lambda(t-	au)}
-Phi(	au)Omega(	au),d	au.
-]
+    M(t) = M₀·exp(−λ(t−t₀))
+           + ∫[t₀,t] exp(−λ(t−τ))·Φ(τ)·Ω(τ) dτ
 
-For constant input q=ΦΩ and λ>0, equilibrium is M*=q/λ. This is not a universal maximum.
+For constant input q=Φ·Ω and λ>0, equilibrium is M*=q/λ. This is not a universal maximum.
 
 ### 4.4 Signed history and nonnegative memory stock
 
@@ -248,13 +211,8 @@ The core distinguishes:
 
 For example, a reflected stock driven by q may use:
 
-[
-dot M_+=
-egin{cases}
-q,&M_+>0,\
-max(0,q),&M_+=0.
-end{cases}
-]
+    dM₊/dt = q,       when M₊>0
+    dM₊/dt = max(0,q), when M₊=0
 
 This is a nonlinear constrained model, not the unconstrained integral. It must not be described as mathematically identical to H. “Negative input means forgetting” is an interpretation, not a theorem.
 
@@ -269,25 +227,17 @@ A Bekenstein-style information bound may constrain a separately defined informat
 
 ### 4.6 Spatial transport
 
-The source expression Jμ=∇μM is a gradient covector. It is not automatically a transport flux or a conservation law.
+The source expression J_μ=∇_μM is a gradient covector. It is not automatically a transport flux or a conservation law.
 
 A separate transport model may define:
 
-[
-mathbf J=-D
-ablaho_M,qquad ho_M=M/V
-]
+    J = −D·∇ρ_M, with ρ_M=M/V
 
 for an explicitly defined volume/density representation, followed by a balance equation such as:
 
-[
-partial_tho_M+
-ablacdot(mathbf vho_M)
-=D
-abla^2ho_M+S.
-]
+    ∂ₜρ_M + ∇·(v·ρ_M) = D·∇²ρ_M + S
 
-The dimensions of D, S, and ρM, the spatial domain, and boundary conditions must be declared. If M has units T⁻¹, then ρM is not automatically measured in bits per volume.
+The dimensions of D, S, and ρ_M, the spatial domain, and boundary conditions must be declared. If M has units T⁻¹, then ρ_M is not automatically measured in bits per volume.
 
 ### 4.7 Atemporal bootstrap
 
@@ -299,15 +249,11 @@ The source's bootstrap statement S₀=E⁻¹(S*) is retained as a conceptual/sou
 
 The accepted dependency chain for the new canonical profile is:
 
-[
-(Phi,R)longrightarrowOmegalongrightarrow M_A.
-]
+    (Φ,R) → Ω → M_A
 
 For the original Φ-weighted source profile:
 
-[
-(Phi,Omega)longrightarrow M_B.
-]
+    (Φ,Ω) → M_B
 
 The following are not implied:
 
@@ -319,10 +265,8 @@ The following are not implied:
 
 A coupled R–M dynamical system may be explored as a separate model family. For example:
 
-[
-dot R=alpha M(1-R/R_{max}),qquad
-dot M=eta ROmega(1-M/M_{max}).
-]
+    dR/dt = α·M·(1−R/R_max)
+    dM/dt = β·R·Ω·(1−M/M_max)
 
 This is a model ansatz, not an identity derived from the core. It requires declared bounds, initial conditions, parameter units, and positivity handling. With signed Ω, the second equation can drive M below zero unless constrained.
 
@@ -346,24 +290,24 @@ This applies to source master equations, gravity modifications, quantum operator
 ### 7.1 Ω
 
 - Constant Φ or constant R gives Ω=0.
-- Φ=Φ₀eᵃᵗ, R=R₀eᵇᵗ gives Ω=ab.
+- Φ=Φ₀·exp(a·t), R=R₀·exp(b·t) gives Ω=a·b.
 - Both fields increasing exponentially gives Ω>0.
 - Both fields decreasing exponentially also gives Ω>0.
 - Opposite relative trends give Ω<0.
 - Rescaling time t'=s·t gives Ω'=Ω/s².
 - Φ≤0 or R≤0 is rejected for the continuous canonical formula.
 - Partial-time and material derivatives are tested as distinct modes.
-- Normalized Ω and ΩE are not confused with canonical Ω.
+- Normalized Ω and Ω_E are not confused with canonical Ω.
 
 ### 7.2 Memory
 
 - Canonical cumulative profile matches analytic integration for zero, constant, and piecewise-constant Ω.
-- Source-weighted profile matches analytic integration of ΦΩ.
+- Source-weighted profile matches analytic integration of Φ·Ω.
 - The two cumulative profiles are shown to differ for nonconstant/nonunit Φ.
 - Signed history is not silently clamped.
 - Nonnegative stock obeys its declared boundary rule at zero.
 - Leaky profile with λ=0 reduces to its corresponding cumulative input profile.
-- Leaky profile with zero input decays as M₀e⁻λᵗ.
+- Leaky profile with zero input decays as M₀·exp(−λt).
 - Constant-input leaky profile approaches q/λ for λ>0.
 - Negative input and initial conditions are tested explicitly.
 - Seconds/milliseconds conversion preserves physical results when parameters and inputs are converted consistently.
@@ -380,13 +324,13 @@ This applies to source master equations, gravity modifications, quantum operator
 
 - **U-01:** exact operational meaning and measure of Φ for each domain;
 - **U-02:** continuous-time, discrete-time, or both for Ω, including discretization;
-- **U-03:** aggregation rules for Rlocal, Ravg, Rnet, and Rmax;
+- **U-03:** aggregation rules for R_local, R_avg, R_net, and R_max;
 - **U-04:** domain-specific choice and provenance of τ₀;
 - **U-05:** whether M is signed, nonnegative, or represented by both H and M₊ in each application;
 - **U-06:** whether and how source-weighted and author-canonical memory profiles are compared or converted;
 - **U-07:** information-unit conversion for M, if required;
 - **U-08:** formal bootstrap boundary-value model;
-- **U-09:** derivation or rejection of source equation dE/dt=−ΩE;
+- **U-09:** derivation or rejection of source equation dE/dt=−Ω·E;
 - **U-10:** empirical status of proposed thresholds and physical couplings;
 - **U-11:** exact transport and conservation laws for spatial memory;
 - **U-12:** whether a coupled R–M system is adopted as a separate optional model.
@@ -399,9 +343,9 @@ This applies to source master equations, gravity modifications, quantum operator
 | D-Φ-02 | Preserve E=C/K as raw inelegance to minimize; undefined at K=0 | accepted |
 | D-Ω-01 | Canonical Ω remains product of relative Φ and R rates | accepted |
 | D-Ω-02 | Canonical Ω has units T⁻² when Φ,R are dimensionless | accepted under assumptions |
-| D-Ω-03 | Use τ₀²Ω for dimensionless normalization | accepted |
+| D-Ω-03 | Use τ₀²·Ω for dimensionless normalization | accepted |
 | D-Ω-04 | Keep Ω signed; use corrected sign semantics | accepted |
-| D-Ω-05 | Keep ΩE separate from Ω | accepted |
+| D-Ω-05 | Keep Ω_E separate from Ω | accepted |
 | D-M-01 | New canonical memory is ∫Ωdt | author decision adopted |
 | D-M-02 | Preserve original ∫ΦΩdt as source-weighted profile | accepted |
 | D-M-03 | Preserve source leaky ODE as separate profile | accepted |
